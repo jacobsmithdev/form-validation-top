@@ -1,3 +1,18 @@
 body {
-    background: lightgray;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.form {
+    display: grid;
+    background: lightgrey;
+    padding: 8px;
+    gap: 8px;
+}
+
+.form-section {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
 }
