@@ -5,6 +5,7 @@ const form = document.querySelector('.form');
 
 const email = document.querySelector('#email');
 const pwd = document.querySelector('#pwd');
+const confirmPwd = document.querySelector('#confirm-pwd');
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -21,6 +22,7 @@ form.addEventListener('submit', (event) => {
 function checkFormInputs() {
     if (!isEmailValid()) return false;
     if (!isPwdValid()) return false;
+    if (!isConfirmPwdValid()) return false;
     return true;
 }
 
@@ -74,5 +76,21 @@ function isPwdValid() {
     }
 
     console.log('Password validated!');
+    return true;
+}
+
+function isConfirmPwdValid() {
+    const value = confirmPwd.value;
+
+    if (!value) {
+        console.log('Please confirm your password.');
+        return false;
+    }
+    if (value !== pwd.value) {
+        console.log('Passwords must match.');
+        return false;
+    }
+
+    console.log('Confirm password validated!');
     return true;
 }
