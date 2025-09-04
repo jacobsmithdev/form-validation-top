@@ -4,6 +4,7 @@ import './styles.css';
 const form = document.querySelector('.form');
 
 const email = document.querySelector('#email');
+const pwd = document.querySelector('#pwd');
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -19,6 +20,7 @@ form.addEventListener('submit', (event) => {
 
 function checkFormInputs() {
     if (!isEmailValid()) return false;
+    if (!isPwdValid()) return false;
     return true;
 }
 
@@ -35,5 +37,42 @@ function isEmailValid() {
 
     console.log('Email address validated!');
 
+    return true;
+}
+
+function isPwdValid() {
+    const hasSymbol = /\W/;
+    const hasLowercase = /[a-z]/;
+    const hasUppercase = /[A-Z]/;
+    const hasNumber = /\d/;
+
+    const value = pwd.value;
+
+    if (!pwd.value) {
+        console.log('Please enter a password.');
+        return false;
+    }
+    if (!hasSymbol.test(value)) {
+        console.log('Password must have at least 1 symbol.');
+        return false;
+    }
+    if (!hasLowercase.test(value)) {
+        console.log('Password must have at least 1 lowercase letter.');
+        return false;
+    }
+    if (!hasUppercase.test(value)) {
+        console.log('Password must have at least 1 uppercase letter.');
+        return false;
+    }
+    if (!hasNumber.test(value)) {
+        console.log('Password must have at least 1 number.');
+        return false;
+    }
+    if (value.length < 8) {
+        console.log('Password must be at least 8 characters long.');
+        return false;
+    }
+
+    console.log('Password validated!');
     return true;
 }
