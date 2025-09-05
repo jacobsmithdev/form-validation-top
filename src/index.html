@@ -46,13 +46,20 @@
                     <label for="country" class="form-section__label"
                         >Country</label
                     >
-                    <input
+                    <select
                         required
                         id="country"
                         name="country"
                         type="text"
                         class="form-section__input"
-                    />
+                    >
+                        <option value="" selected disabled>
+                            --Select Country--
+                        </option>
+                        <option value="foo">foo</option>
+                        <option value="bar">bar</option>
+                        <option value="baz">baz</option>
+                    </select>
                     <label for="postal-code" class="form-section__label"
                         >Postal Code</label
                     >
