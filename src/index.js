@@ -1,11 +1,22 @@
 import './reset.css';
 import './styles.css';
+import countriesList from './countries.json';
 
 const form = document.querySelector('.form');
 
 const email = document.querySelector('#email');
 const pwd = document.querySelector('#pwd');
 const confirmPwd = document.querySelector('#confirm-pwd');
+const country = document.querySelector('#country');
+
+countriesList.forEach((countryObj) => {
+    const option = document.createElement('option');
+    option.classList.add('form-section__option');
+
+    option.textContent = countryObj.name;
+    option.value = countryObj.alpha2;
+    country.append(option);
+});
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
