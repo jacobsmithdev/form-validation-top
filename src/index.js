@@ -34,6 +34,7 @@ function checkFormInputs() {
     if (!isEmailValid()) return false;
     if (!isPwdValid()) return false;
     if (!isConfirmPwdValid()) return false;
+    if (!isCountryValid()) return false;
     return true;
 }
 
@@ -103,5 +104,23 @@ function isConfirmPwdValid() {
     }
 
     console.log('Confirm password validated!');
+    return true;
+}
+
+function isCountryValid() {
+    const value = country.value;
+
+    if (!value) {
+        console.log('Please select a country.');
+        return false;
+    }
+
+    const countryCodes = countriesList.map((countryObj) => countryObj.alpha2);
+
+    if (!countryCodes.includes(value) && value !== 'null') {
+        console.log('Country could not be found in list.');
+        return false;
+    }
+
     return true;
 }
