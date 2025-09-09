@@ -1,6 +1,7 @@
 import './reset.css';
 import './styles.css';
 import countriesList from './countries.json';
+import postalCodes from './postalCodes.json';
 
 const form = document.querySelector('.form');
 
@@ -8,6 +9,7 @@ const email = document.querySelector('#email');
 const pwd = document.querySelector('#pwd');
 const confirmPwd = document.querySelector('#confirm-pwd');
 const country = document.querySelector('#country');
+const postalCode = document.querySelector('#postal-code');
 
 countriesList.forEach((countryObj) => {
     const option = document.createElement('option');
@@ -35,6 +37,7 @@ function checkFormInputs() {
     if (!isPwdValid()) return false;
     if (!isConfirmPwdValid()) return false;
     if (!isCountryValid()) return false;
+    if (!isPostalCodeValid()) return false;
     return true;
 }
 
@@ -119,6 +122,31 @@ function isCountryValid() {
 
     if (!countryCodes.includes(value) && value !== 'null') {
         console.log('Country could not be found in list.');
+        return false;
+    }
+
+    return true;
+}
+
+function isPostalCodeValid() {
+    const value = postalCode.value;
+    const countryCode = country.value;
+
+    // If a regex format for the postal code exists,
+    // use it - otherwise, set it to null
+    const postalCodeRegex = postalCodes[countryCode]
+        ? new RegExp(`^${postalCodes[countryCode]}$`)
+        : null;
+
+    // If country requires postal code, but no value is present to verify
+    if (!value && postalCodeRegex) {
+        console.log('Please enter a postal code.');
+        return false;
+    }
+
+    // If value does not match specified format
+    if (value && postalCodeRegex && !postalCodeRegex.test(value)) {
+        console.log('Postal code must match country format.');
         return false;
     }
 
