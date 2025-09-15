@@ -11,33 +11,49 @@
                 <legend class="fieldset__legend">Account</legend>
                 <div class="form-section">
                     <label for="email" class="form-section__label">Email</label>
-                    <input
-                        required
-                        id="email"
-                        name="email"
-                        type="email"
-                        class="form-section__input"
-                    />
+                    <div class="form-section__field">
+                        <input
+                            required
+                            id="email"
+                            name="email"
+                            type="email"
+                            class="form-section__input"
+                        />
+                        <span
+                            id="email-error"
+                            class="form-section__error"
+                        ></span>
+                    </div>
                     <label for="pwd" class="form-section__label"
                         >Password</label
                     >
-                    <input
-                        required
-                        id="pwd"
-                        name="pwd"
-                        type="password"
-                        class="form-section__input"
-                    />
+                    <div class="form-section__field">
+                        <input
+                            required
+                            id="pwd"
+                            name="pwd"
+                            type="password"
+                            class="form-section__input"
+                        />
+                        <span id="pwd-error" class="form-section__error"></span>
+                    </div>
+
                     <label for="confirm-pwd" class="form-section__label"
                         >Confirm Password</label
                     >
-                    <input
-                        required
-                        id="confirm-pwd"
-                        name="confirm-pwd"
-                        type="password"
-                        class="form-section__input"
-                    />
+                    <div class="form-section__field">
+                        <input
+                            required
+                            id="confirm-pwd"
+                            name="confirm-pwd"
+                            type="password"
+                            class="form-section__input"
+                        />
+                        <span
+                            id="confirm-pwd-error"
+                            class="form-section__error"
+                        ></span>
+                    </div>
                 </div>
             </fieldset>
             <fieldset class="fieldset">
@@ -46,28 +62,43 @@
                     <label for="country" class="form-section__label"
                         >Country</label
                     >
-                    <select
-                        required
-                        id="country"
-                        name="country"
-                        type="text"
-                        class="form-section__input"
-                    >
-                        <option value="" selected disabled>
-                            --Select Country--
-                        </option>
-                        <option value="null">Other (Country not listed)</option>
-                    </select>
+                    <div class="form-section__field">
+                        <select
+                            required
+                            id="country"
+                            name="country"
+                            type="text"
+                            class="form-section__input"
+                        >
+                            <option value="" selected disabled>
+                                --Select Country--
+                            </option>
+                            <option value="null">
+                                Other (Country not listed)
+                            </option>
+                        </select>
+                        <span
+                            id="country-error"
+                            class="form-section__error"
+                        ></span>
+                    </div>
+
                     <label for="postal-code" class="form-section__label"
                         >Postal Code</label
                     >
-                    <input
-                        required
-                        id="postal-code"
-                        name="postal_code"
-                        type="text"
-                        class="form-section__input"
-                    />
+                    <div class="form-section__field">
+                        <input
+                            required
+                            id="postal-code"
+                            name="postal_code"
+                            type="text"
+                            class="form-section__input"
+                        />
+                        <span
+                            id="postal-code-error"
+                            class="form-section__error"
+                        ></span>
+                    </div>
                 </div>
             </fieldset>
             <button>Submit</button>

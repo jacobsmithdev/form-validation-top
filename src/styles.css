@@ -16,3 +16,25 @@ body {
     grid-template-columns: auto 1fr;
     gap: 8px 16px;
 }
+
+.form-section__field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section__error {
+    max-width: 100%;
+    display: block;
+    color: darkred;
+    font-weight: bold;
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+}
+
+.form-section__input:valid {
+    border: 1px solid green;
+}
+
+.form-section__input:invalid {
+    border: 1px solid darkred;
+}

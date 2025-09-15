@@ -11,6 +11,52 @@ const confirmPwd = document.querySelector('#confirm-pwd');
 const country = document.querySelector('#country');
 const postalCode = document.querySelector('#postal-code');
 
+const emailError = document.querySelector('#email-error');
+const pwdError = document.querySelector('#pwd-error');
+const confirmPwdError = document.querySelector('#confirm-pwd-error');
+const countryError = document.querySelector('#country-error');
+const postalCodeError = document.querySelector('#postal-code-error');
+
+email.addEventListener('input', () => {
+    if (isEmailValid()) {
+        emailError.textContent = '';
+    } else {
+        emailError.textContent = email.validationMessage;
+    }
+});
+
+pwd.addEventListener('input', () => {
+    if (isPwdValid()) {
+        pwdError.textContent = '';
+    } else {
+        pwdError.textContent = pwd.validationMessage;
+    }
+});
+
+confirmPwd.addEventListener('input', () => {
+    if (isConfirmPwdValid()) {
+        confirmPwdError.textContent = '';
+    } else {
+        confirmPwdError.textContent = confirmPwd.validationMessage;
+    }
+});
+
+country.addEventListener('input', () => {
+    if (isCountryValid()) {
+        countryError.textContent = '';
+    } else {
+        countryError.textContent = country.validationMessage;
+    }
+});
+
+postalCode.addEventListener('input', () => {
+    if (isPostalCodeValid()) {
+        postalCodeError.textContent = '';
+    } else {
+        postalCodeError.textContent = postalCode.validationMessage;
+    }
+});
+
 countriesList.forEach((countryObj) => {
     const option = document.createElement('option');
     option.classList.add('form-section__option');
@@ -42,22 +88,23 @@ function checkFormInputs() {
 }
 
 function isEmailValid() {
+    email.setCustomValidity('');
+
     if (!email.value) {
-        console.log('Please enter an email address.');
+        email.setCustomValidity('Please enter an email address.');
         return false;
     }
     if (email.validity.typeMismatch) {
-        console.log('Invalid email address:');
-        console.log(email.validationMessage);
+        email.setCustomValidity(email.validationMessage);
         return false;
     }
-
-    console.log('Email address validated!');
 
     return true;
 }
 
 function isPwdValid() {
+    pwd.setCustomValidity('');
+
     const hasSymbol = /\W/;
     const hasLowercase = /[a-z]/;
     const hasUppercase = /[A-Z]/;
@@ -66,62 +113,70 @@ function isPwdValid() {
     const value = pwd.value;
 
     if (!pwd.value) {
-        console.log('Please enter a password.');
+        pwd.setCustomValidity('Please enter a password.');
         return false;
     }
     if (!hasSymbol.test(value)) {
-        console.log('Password must have at least 1 symbol.');
+        pwd.setCustomValidity('Password must have at least 1 symbol.');
         return false;
     }
     if (!hasLowercase.test(value)) {
-        console.log('Password must have at least 1 lowercase letter.');
+        pwd.setCustomValidity(
+            'Password must have at least 1 lowercase letter.'
+        );
         return false;
     }
     if (!hasUppercase.test(value)) {
-        console.log('Password must have at least 1 uppercase letter.');
+        pwd.setCustomValidity(
+            'Password must have at least 1 uppercase letter.'
+        );
         return false;
     }
     if (!hasNumber.test(value)) {
-        console.log('Password must have at least 1 number.');
+        pwd.setCustomValidity('Password must have at least 1 number.');
         return false;
     }
     if (value.length < 8) {
-        console.log('Password must be at least 8 characters long.');
+        pwd.setCustomValidity('Password must be at least 8 characters long.');
         return false;
     }
 
-    console.log('Password validated!');
     return true;
 }
 
 function isConfirmPwdValid() {
+    confirmPwd.setCustomValidity('');
+
     const value = confirmPwd.value;
 
     if (!value) {
-        console.log('Please confirm your password.');
+        confirmPwd.setCustomValidity('Please confirm your password.');
         return false;
     }
     if (value !== pwd.value) {
-        console.log('Passwords must match.');
+        confirmPwd.setCustomValidity('Passwords must match.');
         return false;
     }
 
-    console.log('Confirm password validated!');
     return true;
 }
 
 function isCountryValid() {
+    country.setCustomValidity('');
+
     const value = country.value;
 
     if (!value) {
-        console.log('Please select a country.');
+        country.setCustomValidity('Please select a country.');
+        countryError.textContent = country.validationMessage;
         return false;
     }
 
     const countryCodes = countriesList.map((countryObj) => countryObj.alpha2);
 
     if (!countryCodes.includes(value) && value !== 'null') {
-        console.log('Country could not be found in list.');
+        country.setCustomValidity('Country could not be found in list.');
+        countryError.textContent = country.validationMessage;
         return false;
     }
 
@@ -129,6 +184,8 @@ function isCountryValid() {
 }
 
 function isPostalCodeValid() {
+    postalCode.setCustomValidity('');
+
     const value = postalCode.value;
     const countryCode = country.value;
 
@@ -140,13 +197,15 @@ function isPostalCodeValid() {
 
     // If country requires postal code, but no value is present to verify
     if (!value && postalCodeRegex) {
-        console.log('Please enter a postal code.');
+        postalCode.setCustomValidity('Please enter a postal code.');
+        postalCodeError.textContent = country.validationMessage;
         return false;
     }
 
     // If value does not match specified format
     if (value && postalCodeRegex && !postalCodeRegex.test(value)) {
-        console.log('Postal code must match country format.');
+        postalCode.setCustomValidity('Postal code must match country format.');
+        postalCodeError.textContent = country.validationMessage;
         return false;
     }
 
